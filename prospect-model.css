@@ -17,7 +17,7 @@
 .onboarded-banner{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid #cfe3d9;border-radius:12px;background:#f3faf6}.onboarded-banner>span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#dcefe5;color:var(--green);font-size:20px}.onboarded-banner>div{display:flex;flex-direction:column;gap:2px}.onboarded-banner small,.record-grid small{font-size:8px;letter-spacing:.08em;color:#7d8983}.onboarded-banner h3{font-size:15px;margin:0}.onboarded-banner p{font-size:9px;color:#75817b;margin:0}.onboarded-banner>b{margin-left:auto;padding:5px 9px;border-radius:12px;background:#dcefe5;color:var(--green);font-size:9px}.record-section{margin-top:20px}.record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.record-grid>div{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid #e0e7e3;border-radius:9px;background:#fff}.record-grid strong{font-size:10px;line-height:1.4;overflow-wrap:anywhere}@media(max-width:620px){.record-grid{grid-template-columns:1fr}.onboarded-banner{align-items:flex-start}.onboarded-banner>b{margin-left:0}}
 
 /* ===============================================================
-   Figma spacing / alignment refinement
+   Figma spacing / alignment refinement (revision 12)
    Reference: CRM Prospect - Partner Onboarding - Phase 1.
    Geometry only. Existing colours, typography, controls, stages,
    DOM structure and app.js behaviour are intentionally retained.
@@ -52,8 +52,7 @@
 .profile button { flex-shrink: 0; padding: 0; }
 main { margin-left: var(--crm-sidebar-width); min-width: 0; }
 .workspace { width: 100%; max-width: none; margin: 0; padding: var(--crm-page-padding); }
-.kanban-view { max-width: 1332px; min-width: 0; }
-#leadFlow { max-width: 1132px; min-width: 0; }
+.kanban-view, #leadFlow { width: 100%; max-width: 1332px; min-width: 0; margin-inline: auto; }
 .topbar { padding-inline: var(--crm-page-padding); }
 
 /* Dashboard: preserve the existing five columns and metric labels. */
@@ -83,7 +82,7 @@ main { margin-left: var(--crm-sidebar-width); min-width: 0; }
   gap: 6px;
 }
 .kanban-board {
-  grid-template-columns: repeat(5, minmax(212px, 1fr));
+  grid-template-columns: repeat(5, minmax(190px, 1fr));
   align-items: stretch;
   gap: 10px;
   padding-bottom: 12px;
@@ -98,8 +97,8 @@ main { margin-left: var(--crm-sidebar-width); min-width: 0; }
   flex-direction: column;
   gap: 12px;
 }
-.column-head { gap: 10px; padding: 0; min-height: 22px; }
-.column-head > span { min-width: 0; gap: 6px; }
+.column-head { gap: 8px; padding: 0; min-height: 36px; align-items: flex-start; }
+.column-head > span { min-width: 0; gap: 6px; line-height: 1.4; }
 .column-head > b, .stage-dot { flex-shrink: 0; }
 .lead-card {
   min-width: 0;
@@ -119,7 +118,7 @@ main { margin-left: var(--crm-sidebar-width); min-width: 0; }
 .lead-card > div:last-child > b { flex-shrink: 0; }
 
 /* Prospect workflow shell: consistent vertical rhythm and 300px guidance rail. */
-.hero-row { margin-bottom: var(--crm-section-gap); }
+.hero-row { margin-bottom: var(--crm-section-gap); align-items: flex-end; }
 .back-board { margin-bottom: 14px; }
 .eyebrow { margin-bottom: 5px; }
 .status-pill { flex-shrink: 0; }
@@ -145,15 +144,17 @@ main { margin-left: var(--crm-sidebar-width); min-width: 0; }
   align-items: start;
 }
 .content-grid > *, #formContent { min-width: 0; }
-.card-heading { padding: 24px 24px 16px; gap: 12px; align-items: flex-start; }
+.card-heading { padding: 20px 24px 16px; gap: 12px; align-items: center; }
 .card-heading .icon-box { flex-shrink: 0; }
 .card-heading > div:last-child { min-width: 0; }
 .card-heading h2 { margin-bottom: 5px; }
 .card-heading p { line-height: 1.5; overflow-wrap: anywhere; }
-.form-body { padding: 24px; min-height: 0; }
-.card-footer { padding: 12px 24px; gap: 10px; flex-wrap: wrap; }
-.card-footer > button { flex-shrink: 0; max-width: 100%; }
-.card-footer > #stepLabel { margin-inline: auto; }
+.form-body { padding: 24px; min-height: 280px; }
+.card-footer { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; padding: 12px 24px; gap: 10px; }
+.card-footer > button { max-width: 100%; min-width: 0; white-space: normal; }
+.card-footer > #backBtn { justify-self: start; }
+.card-footer > #nextBtn { justify-self: end; }
+.card-footer > #stepLabel { text-align: center; margin: 0; white-space: nowrap; }
 .side-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--crm-card-gap); }
 .activity-card { padding: 20px; height: auto; min-width: 0; }
 .activity-heading { gap: 12px; padding-bottom: 12px; }
@@ -168,12 +169,17 @@ main { margin-left: var(--crm-sidebar-width); min-width: 0; }
 
 /* Form controls and action rows: 42px control height, 7px label
    separation and 20px field columns. Do not change input semantics. */
-.fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px var(--crm-field-gap); }
-.field { min-width: 0; }
-.field label { align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 7px; }
+.fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px var(--crm-field-gap); align-items: end; }
+.field { min-width: 0; display: flex; flex-direction: column; align-self: stretch; }
+.field label { align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 7px; flex: 1; }
 .field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-.field select { min-width: 0; min-height: var(--crm-control-height); padding: 10px 12px; }
+.field select { min-width: 0; height: var(--crm-control-height); min-height: var(--crm-control-height); padding: 10px 12px; }
 .field textarea { min-width: 0; min-height: 84px; padding: 12px; }
+.field select { text-overflow: ellipsis; }
+/* The actual create form has two full-width notes fields. Keep both editable,
+   but place them side-by-side on desktop to match the reference row. */
+#formContent .fields > .field:has(> textarea[name="address"]),
+#formContent .fields > .field:has(> textarea[name="notes"]) { grid-column: auto; }
 .primary, .ghost {
   min-height: var(--crm-control-height);
   padding: 10px 12px;
@@ -257,7 +263,7 @@ main { margin-left: var(--crm-sidebar-width); min-width: 0; }
 @media (max-width: 900px) {
   main { margin-left: 0; }
   .board-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kanban-board { grid-template-columns: repeat(5, minmax(212px, 1fr)); }
+  .kanban-board { grid-template-columns: repeat(5, minmax(190px, 1fr)); }
 }
 @media (max-width: 650px) {
   .stage-launch-card { grid-template-columns: auto minmax(0, 1fr); }
@@ -266,7 +272,7 @@ main { margin-left: var(--crm-sidebar-width); min-width: 0; }
 }
 @media (max-width: 620px) {
   :root { --crm-page-padding: 16px; --crm-section-gap: 16px; --crm-field-gap: 16px; }
-  .board-header, .hero-row { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .board-header, .hero-row { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
   .board-header .create-lead { align-self: flex-start; }
   .status-pill { margin-top: 0; }
   .board-stats { gap: 12px; margin-bottom: 16px; }
@@ -280,12 +286,14 @@ main { margin-left: var(--crm-sidebar-width); min-width: 0; }
   .content-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
   .side-panel { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 0; }
   .card-heading { padding: 16px 16px 12px; }
-  .form-body { padding: 16px; }
-  .card-footer { padding: 12px 16px; }
-  .card-footer > #stepLabel { flex: 1 0 100%; order: -1; text-align: center; }
-  .card-footer > .primary { flex: 1 1 auto; }
+  .form-body { padding: 16px; min-height: 0; }
+  .card-footer { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); padding: 12px 16px; }
+  .card-footer > #stepLabel { grid-column: 1 / -1; grid-row: 1; }
+  .card-footer > #nextBtn { justify-self: stretch; }
   .fields, .review-grid, .record-grid { grid-template-columns: minmax(0, 1fr); }
-  .field.full { grid-column: 1 / -1; }
+  .field.full,
+  #formContent .fields > .field:has(> textarea[name="address"]),
+  #formContent .fields > .field:has(> textarea[name="notes"]) { grid-column: 1 / -1; }
   .choice-row { flex-wrap: wrap; }
   .choice { flex-basis: 120px; }
   .activity-card { padding: 16px; }
@@ -300,4 +308,28 @@ main { margin-left: var(--crm-sidebar-width); min-width: 0; }
   .modal-head { padding: 16px; }
   .modal-body, .entry-modal .modal-body, .onboarding-modal .modal-body { padding: 16px; }
   .modal-footer { padding: 12px 16px; }
+}
+
+/* Final cascade corrections for the actual repository markup. */
+.kanban-board { scrollbar-gutter: auto; padding-inline: 0; }
+.kanban-column { overflow: visible; }
+.lead-card > div:last-child { align-items: center; }
+.board-header h1, .hero-row h1 { overflow-wrap: anywhere; }
+.profile > div:nth-child(2) { flex: 1; }
+.profile strong, .profile small { overflow-wrap: anywhere; }
+.partner-strip .company-logo { flex-shrink: 0; }
+.stepper { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.card-footer > #backBtn, .card-footer > #nextBtn { line-height: 1.4; }
+.proposal-doc-heading > div, .onboarding-classification > div, .record-grid > div { min-width: 0; }
+.proposal-doc-heading .file-button { flex-shrink: 0; }
+.field input[type="datetime-local"], .field input[type="date"] { max-width: 100%; }
+.modal-body { min-width: 0; }
+.modal-head h2 { overflow-wrap: anywhere; }
+.modal-footer > button { min-width: 0; }
+@media (max-width: 620px) {
+  .stepper { grid-template-columns: repeat(6, minmax(80px, 1fr)); }
+  .step:after { display: none; }
+  .modal-footer > button { flex: 1 1 120px; }
+  .modal-footer { justify-content: stretch; }
+  .record-grid > div { min-width: 0; }
 }
